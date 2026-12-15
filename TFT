@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TFT LEARN - By Peace</title>
+<style>
+body{background:#000;color:white;font-family:Arial;padding:20px;max-width:500px;margin:auto;text-align:center}
+.logo{font-size:30px;font-weight:900;color:#00ff88}
+.card{background:#111;border:1px solid #333;border-radius:15px;padding:15px;margin:12px 0;text-align:left}
+button{background:#00ff88;color:black;border:none;padding:12px 20px;border-radius:10px;font-weight:bold;width:100%;margin:5px 0}
+input{padding:12px;width:90%;border-radius:10px;border:1px solid #333;background:#222;color:white;text-align:center}
+</style>
+</head>
+<body>
+<div class="logo">TFT LEARN</div>
+<p>Learn Phone Software - By Peace</p>
+<div class="card">
+<h3>LOG READER - Practice</h3>
+<p>Type a word from a log:</p>
+<input id="log" placeholder="Example: SM-A145P">
+<button onclick="readLog()">READ LOG</button>
+<p id="out"></p>
+</div>
+<div class="card">
+<h3>WHAT IS TFT?</h3>
+<p>TFT is a tool technicians use on PC with USB cable to check phone info.</p>
+<p>It shows: Model, CSC, AP, BL, CP, FRP Status</p>
+</div>
+<div class="card">
+<h3>WORDS TO LEARN</h3>
+<p><b>Model:</b> SM-A145P = Galaxy A14</p>
+<p><b>CSC:</b> Country code - XSG = UAE, XFA = South Africa</p>
+<p><b>AP:</b> Main software</p>
+<p><b>BL:</b> Bootloader</p>
+<p><b>CP:</b> Modem / Network</p>
+<p><b>FRP:</b> Factory Reset Protection - Google lock</p>
+<p><b>MTP:</b> How phone talks to PC</p>
+</div>
+<div class="card">
+<h3>RULE</h3>
+<p style="color:#ff4444">Only work on phones with proof of ownership. Never unlock a stolen phone.</p>
+</div>
+<script>
+function readLog(){
+ let t = document.getElementById("log").value.toUpperCase();
+ let out = document.getElementById("out");
+ if(t.includes("SM-A145")) out.innerText = "This is Samsung Galaxy A14. A145P = A14 4G version.";
+ else if(t.includes("XSG")) out.innerText = "CSC XSG = United Arab Emirates version.";
+ else if(t.includes("XFA")) out.innerText = "CSC XFA = South Africa version.";
+ else if(t.includes("FRP")) out.innerText = "FRP = Factory Reset Protection. If TRIGGERED, phone asks for old Google account.";
+ else if(t.includes("MTP")) out.innerText = "MTP = Phone is connected to PC in file transfer mode.";
+ else if(t.includes("COM")) out.innerText = "COM Port = USB port number your phone is using.";
+ else out.innerText = "Type a model like SM-A145P, or a word like FRP, CSC, MTP";
+}
+</script>
+</body>
+</html>
